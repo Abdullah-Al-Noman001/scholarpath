@@ -1,0 +1,6 @@
+﻿# ScholarPath .gitignore
+server/node_modules/
+server/.env
+.DS_Store
+Thumbs.db
+*.log

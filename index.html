@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScholarPath helps study-abroad and scholarship applicants build one profile, preview pre-filled university forms, track applications and spot scams. Built for students, not agents.">
+  <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1a1c" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ScholarPath - Your study-abroad journey, organized">
+  <meta property="og:description" content="One profile, pre-filled form previews, deadline tracking and scam checks for study-abroad applicants.">
+  <title>ScholarPath - Your study-abroad journey, organized</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Cpath d='M9 22.5L16 9L23 22.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11.5 18H20.5' stroke='%23A7F3D0' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <noscript><p class="noscript-msg">ScholarPath needs JavaScript to run. Please enable JavaScript in your browser and reload the page.</p></noscript>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div id="app-shell">
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#/" aria-label="ScholarPath home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="9" fill="currentColor" class="brand-mark-bg"/>
+              <path d="M9 22.5L16 9L23 22.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11.5 18H20.5" stroke="#A7F3D0" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="16" cy="14.5" r="1.5" fill="#A7F3D0"/>
+            </svg>
+          </span>
+          <span class="brand-name">Scholar<span class="brand-accent">Path</span></span>
+        </a>
+
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a class="nav-link" href="#/" data-route="home">Home</a></li>
+            <li><a class="nav-link" href="#/discover" data-route="discover">Discover</a></li>
+            <li><a class="nav-link" href="#/guides" data-route="guides">Guides</a></li>
+            <li class="auth-only" data-auth="in"><a class="nav-link" href="#/dashboard" data-route="dashboard">Dashboard</a></li>
+            <li class="auth-only" data-auth="in"><a class="nav-link" href="#/profile" data-route="profile">My Profile</a></li>
+            <li class="auth-only" data-auth="in"><a class="nav-link" href="#/forms" data-route="forms">Forms</a></li>
+            <li class="auth-only" data-auth="in"><a class="nav-link" href="#/applications" data-route="applications">Applications</a></li>
+            <li class="admin-only"><a class="nav-link" href="#/admin" data-route="admin">Admin</a></li>
+          </ul>
+          <div class="nav-actions" id="nav-actions">
+            <button class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle theme">
+              <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/></svg>
+              <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3c.2 0 .4 0 .6.02A7 7 0 0021 12.17c0 .21 0 .42-.01.62z"/></svg>
+            </button>
+            <div id="nav-auth-area" class="nav-auth-area">
+              <!-- filled by JS -->
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="main-content" tabindex="-1">
+      <div class="container section file-warning" id="file-warning" hidden><div class="card"><h2>ScholarPath needs a web server</h2><p class="mt-3">The browser blocks the app when index.html is opened straight from a folder. Run <code>npx serve .</code> in the project folder and open the address it shows, or use the hosted version.</p></div></div>
+      <script>if (location.protocol === 'file:') { var w = document.getElementById('file-warning'); if (w) { w.hidden = false; } }</script>
+      <!-- routed views render here -->
+      <div class="page-loading container" id="page-loading">
+        <div class="skeleton skeleton-hero"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <div class="brand-name">Scholar<span class="brand-accent">Path</span></div>
+          <p class="muted">A trust-first guide for your study-abroad journey. Built for students, not agents.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Platform</h4>
+            <ul>
+              <li><a href="#/discover">Discover</a></li>
+              <li><a href="#/guides">Guides</a></li>
+              <li><a href="#/trust">Trust Center</a></li>
+              <li><a href="#/profile">My Profile</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#/guides/viva-interview">Viva &amp; interview</a></li>
+              <li><a href="#/guides/offer-letter">Offer letters</a></li>
+              <li><a href="#/guides/scam">Spot a fake scholarship</a></li>
+              <li><a href="#/privacy">Privacy &amp; your data</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Project</h4>
+            <ul>
+              <li><span class="muted">Desktop &amp; Web Programming</span></li>
+              <li><span class="muted">Runs in your browser</span></li>
+              <li><button class="link-btn" id="footer-reset-demo" type="button">Reset demo data</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p class="muted">&copy; ScholarPath. Sample data for demo &mdash; always verify on official websites.</p>
+        <p class="muted footer-note"><span class="badge badge-soft">No fake guarantees</span> We help you prepare. Decisions belong to universities and scholarship committees.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast region -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modal root -->
+  <div class="modal-root" id="modal-root" aria-hidden="true"></div>
+
+  <!-- Chatbot mount -->
+  <div id="chatbot-root"></div>
+  <div class="chatbot-fab-wrap">
+    <button class="chatbot-fab" id="chatbot-toggle" type="button" aria-label="Open chat assistant" aria-expanded="false" aria-controls="chatbot-panel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+    </button>
+  </div>
+  <div class="chatbot-panel" id="chatbot-panel" aria-hidden="true" role="dialog" aria-labelledby="chatbot-title">
+    <div class="chatbot-header">
+      <div>
+        <strong id="chatbot-title">ScholarPath Assistant</strong>
+        <p class="muted small">Answers from ScholarPath guides.</p>
+      </div>
+      <div class="row gap-3">
+        <button class="icon-btn" id="chatbot-clear" type="button" aria-label="Clear chat" title="Clear chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+        </button>
+        <button class="icon-btn" id="chatbot-close" type="button" aria-label="Close chat">&times;</button>
+      </div>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+    <div class="chatbot-suggestions" id="chatbot-suggestions"></div>
+    <form class="chatbot-input" id="chatbot-form" novalidate>
+      <label class="visually-hidden" for="chatbot-text">Your question</label>
+      <input id="chatbot-text" type="text" placeholder="Ask a question..." autocomplete="off" maxlength="500">
+      <button class="btn btn-primary btn-sm" type="submit">Send</button>
+    </form>
+    <p class="chatbot-note muted small">Check deadlines, fees and rules on official websites.</p>
+  </div>
+
+  <script>
+    // If the app does not start (missing files, stale cache) say so instead of showing a blank page.
+    window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') window.__spLoadFailed = true; }, true);
+    setTimeout(function () {
+      if (window.__spBooted) return;
+      var m = document.getElementById('main');
+      if (m) m.innerHTML = '<div class="container section"><div class="card"><h2>ScholarPath could not start</h2><p class="mt-3">Some files did not load. Make sure you copied the <strong>whole project folder</strong> (index.html plus the css, js, docs and tests folders), open it through a web server such as <code>npx serve .</code> or VS Code Live Server, then hard refresh with Ctrl+Shift+R. Open the browser console (F12) to see which file failed.</p></div></div>';
+    }, 4000);
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
+

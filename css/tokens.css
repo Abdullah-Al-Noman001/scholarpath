@@ -1,0 +1,101 @@
+/* ScholarPath design tokens */
+:root {
+  /* Brand */
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-soft: #ccfbf1;
+  --primary-muted: #e6f7f5;
+  --accent: #d97706;
+  --accent-soft: #fef3c7;
+
+  /* Ink / surfaces */
+  --ink: #132a2e;
+  --ink-body: #334e52;
+  --ink-muted: #4d686c;
+  --bg: #f7fafa;
+  --bg-warm: #f3f8f7;
+  --surface: #ffffff;
+  --surface-alt: #fbfdfd;
+  --border: #d9e7e6;
+  --border-light: #e8efee;
+
+  /* Status */
+  --success: #15803d;
+  --success-bg: #ecfdf3;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --info: #0369a1;
+  --info-bg: #eff6ff;
+
+  /* Trust */
+  --trust-high: #15803d;
+  --trust-medium: #b45309;
+  --trust-low: #b91c1c;
+  --trust-unverified: #6b7280;
+
+  /* Typography */
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+  --leading-tight: 1.2;
+  --leading: 1.5;
+  --leading-loose: 1.7;
+
+  /* Spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* Layout */
+  --radius: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(19, 42, 46, 0.06), 0 1px 3px rgba(19, 42, 46, 0.04);
+  --shadow: 0 4px 12px rgba(19, 42, 46, 0.08), 0 1px 2px rgba(19, 42, 46, 0.04);
+  --shadow-lg: 0 12px 28px rgba(19, 42, 46, 0.12), 0 2px 6px rgba(19, 42, 46, 0.06);
+  --max-width: 1200px;
+  --transition: 180ms ease-out;
+}
+
+[data-theme="dark"] {
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --primary-soft: #134e4a;
+  --primary-muted: #132e2d;
+  --accent: #fbbf24;
+  --accent-soft: #3d2e0a;
+  --ink: #ecf7f6;
+  --ink-body: #cfe3e1;
+  --ink-muted: #93b0ae;
+  --bg: #0f1a1c;
+  --bg-warm: #121f21;
+  --surface: #162628;
+  --surface-alt: #1a2d2f;
+  --border: #294244;
+  --border-light: #203638;
+  --success: #4ade80;
+  --success-bg: #142e1e;
+  --warn: #fbbf24;
+  --warn-bg: #2e2510;
+  --danger: #f87171;
+  --danger-bg: #2e1616;
+  --info: #7dd3fc;
+  --info-bg: #132233;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
+  --shadow: 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 12px 28px rgba(0,0,0,0.35);
+}
